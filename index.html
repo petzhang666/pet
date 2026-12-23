@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 页面标题：扫码后浏览器标签页上显示的名字 -->
+  <title>Found a Pet? Contact the Owner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f2f4f7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 20px 22px;
+    }
+    .header .paw { font-size: 44px; }
+    .header h1 { font-size: 22px; margin-top: 8px; font-weight: 700; }
+    .header .sub { font-size: 14px; opacity: 0.9; margin-top: 4px; }
+    .body { padding: 24px 22px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid #eef1f5;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: #6b7280; font-size: 14px; flex: 0 0 110px; }
+    .value { font-size: 16px; font-weight: 600; text-align: right; word-break: break-word; }
+    .value a { color: #2563eb; text-decoration: none; }
+
+    /* 一键联系按钮区 */
+    .actions { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+    }
+    /* 邮件主按钮：蓝色，点击后调用本机邮件 APP，自动填好收件人/主题/正文 */
+    .btn-mail { background: #2563eb; }
+    .btn-mail:hover { background: #1d4fd0; }
+    /* 电话按钮：绿色，点击直接拨号 */
+    .btn-call { background: #16a34a; }
+    .btn-call:hover { background: #12863d; }
+
+    .callout {
+      margin-top: 18px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #065f46;
+    }
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .badge {
+      background: #f3f4f6;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="paw">🐾</div>
+      <!-- ① 宠物昵称（页面大标题） -->
+      <h1 id="petName">Buddy</h1>
+      <div class="sub">This pet is loved and missed</div>
+    </div>
+
+    <div class="body">
+      <!-- ② 宠物名 -->
+      <div class="row">
+        <div class="label">Pet Name</div>
+        <div class="value" id="vPet">Buddy</div>
+      </div>
+      <!-- ③ 主人姓名 -->
+      <div class="row">
+        <div class="label">Owner</div>
+        <div class="value" id="vOwner">Mr. Smith</div>
+      </div>
+      <!-- ④ 联系电话（电话按钮同时用这个号码） -->
+      <div class="row">
+        <div class="label">Phone</div>
+        <div class="value" id="vPhone"><a href="tel:+447000000000">+44 7000 000000</a></div>
+      </div>
+      <!-- ⑤ 备注（体型 / 性格 / 过敏等） -->
+      <div class="row">
+        <div class="label">Notes</div>
+        <div class="value" id="vNotes">Friendly dog, please call the owner.</div>
+      </div>
+
+      <!-- 一键联系按钮 -->
+      <div class="actions">
+        <!-- ⑥ 邮件按钮：href 里 mailto: 后面改成主人邮箱；主题和正文已自动带上宠物编号 -->
+        <a id="btnMail" class="btn btn-mail" href="mailto:owner@example.com?subject=Found%20your%20pet%20%E2%80%94%20Tag%20No.%20TAG1001&body=Hi%2C%20I%20found%20your%20pet.%0A%0APet%3A%20Buddy%0ATag%20No.%3A%20TAG1001%0A%0APlease%20contact%20me%20to%20arrange%20the%20return.">
+          ✉️ Email the Owner
+        </a>
+        <!-- ⑦ 电话按钮：href 里 tel: 后面改成主人电话（国际格式，带国家码） -->
+        <a id="btnCall" class="btn btn-call" href="tel:+447000000000">
+          📞 Call the Owner
+        </a>
+      </div>
+
+      <div class="callout">
+        📍 If you have found this pet, please contact the owner as soon as possible. Thank you for helping bring them home safely.
+      </div>
+
+      <div class="badges">
+        <span class="badge">No subscription</span>
+        <span class="badge">One-time purchase</span>
+        <span class="badge">Info engraved on tag</span>
+      </div>
+
+      <div class="footer">
+        Pet ID Tag · Powered by NFC + QR<br>
+        No recurring fees, no hidden charges.
+      </div>
+    </div>
+  </div>
+
+  <!--
+    ============================================================
+    使用说明（上传到 GitHub 仓库前看这里）
+    ------------------------------------------------------------
+    【方式一：每个客户一个页面（前期小单量推荐）】
+      1. 复制本文件，改名为 tag1001.html、tag1002.html……
+      2. 按下表把占位内容改成客户信息：
+         ① petName / ② vPet   宠物名
+         ③ vOwner             主人姓名
+         ④ vPhone / btnCall   电话（同时改两处：tel: 后面的号码）
+         ⑤ vNotes             备注（性格 / 体型 / 过敏等）
+         ⑥ btnMail            邮件按钮：mailto: 后面改成主人邮箱，
+                               主题里的 TAG1001 改成该牌编号，
+                               正文里的 Buddy、TAG1001 同步改掉
+      3. 把 html 文件上传到 GitHub 仓库，开启 GitHub Pages，
+         取该页面链接，写进宠物牌上的二维码 / NFC。
+
+    【方式二：一个通用页面，网址参数自动填信息（后期单量多可用）】
+      链接格式：
+      https://你的用户名.github.io/仓库名/index.html?pet=Buddy&owner=Smith&phone=+447000000000&email=owner@example.com&tag=TAG1001&notes=Friendly
+      下面脚本会自动把参数填进页面；没带参数时显示上面的占位示例。
+    ============================================================
+  -->
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+
+      function get(id) { return document.getElementById(id); }
+      function setText(id, text) {
+        var el = get(id);
+        if (el && text) el.textContent = text;
+      }
+
+      var pet    = params.get('pet');
+      var owner  = params.get('owner');
+      var phone  = params.get('phone');
+      var email  = params.get('email');
+      var tag    = params.get('tag');
+      var notes  = params.get('notes');
+
+      if (pet) {
+        document.getElementById('petName').textContent = pet;
+        setText('vPet', pet);
+      }
+      setText('vOwner', owner);
+      setText('vNotes', notes);
+
+      // 填电话：展示号码 + 拨号链接
+      if (phone) {
+        var phoneEl = get('vPhone');
+        phoneEl.innerHTML = '<a href="tel:' + phone + '">' + phone + '</a>';
+        get('btnCall').href = 'tel:' + phone;
+      }
+
+      // 填邮件按钮：收件人 + 主题（带宠物编号）+ 正文（带宠物名和编号）
+      if (email) {
+        var subject = 'Found your pet — Tag No. ' + (tag || '');
+        var body = 'Hi, I found your pet.\n\nPet: ' + (pet || '') +
+                   '\nTag No.: ' + (tag || '') +
+                   '\n\nPlease contact me to arrange the return.';
+        var mailHref = 'mailto:' + email +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+        get('btnMail').href = mailHref;
+      }
+    })();
+  </script>
+</body>
+</html>
